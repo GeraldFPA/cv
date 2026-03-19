@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV – Gerald Paladino</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f5f2ee;
+      --card: #ffffff;
+      --ink: #1a1714;
+      --muted: #6b6460;
+      --accent: #2d5a3d;
+      --accent-light: #e8f0eb;
+      --border: #ddd8d2;
+      --tag-bg: #1a1714;
+      --tag-fg: #f5f2ee;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 3rem 1.25rem;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    
+    header {
+      background: var(--ink);
+      color: #f5f2ee;
+      border-radius: 18px;
+      padding: 3rem 3rem 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(45,90,61,0.35);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(45,90,61,0.18);
+    }
+
+    .name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0.5rem;
+    }
+    .title-line {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #a8c4af;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-grid a,
+    .contact-grid span {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: #c8c0b8;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color .2s;
+    }
+    .contact-grid a:hover { color: #a8c4af; }
+    .contact-grid .dot {
+      width: 5px; height: 5px;
+      background: #a8c4af;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+   
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .col-wide { grid-column: 1 / -1; }
+
+    section {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.8rem 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--accent-light);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-item { margin-bottom: 1.1rem; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-degree {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      margin-bottom: 0.2rem;
+    }
+    .edu-where {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .edu-period {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+      margin-top: 0.35rem;
+    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+
+    /* ── SKILLS ── */
+    .skill-group { margin-bottom: 1.1rem; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 400;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+    .tag.soft {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .tag.tool {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .exp-role {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+    }
+    .exp-company {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .exp-period {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.18rem 0.65rem;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .exp-list {
+      list-style: none;
+      margin-top: 0.7rem;
+    }
+    .exp-list li {
+      font-size: 0.84rem;
+      color: var(--ink);
+      padding: 0.3rem 0 0.3rem 1.1rem;
+      position: relative;
+      border-bottom: 1px solid var(--bg);
+    }
+    .exp-list li:last-child { border-bottom: none; }
+    .exp-list li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.7rem;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ── LANGUAGES ── */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-item:last-child { border-bottom: none; }
+    .lang-name { font-weight: 500; font-size: 0.9rem; }
+    .lang-level {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+      max-width: 55%;
+      line-height: 1.3;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .col-wide { grid-column: 1; }
+      header { padding: 2rem 1.5rem; }
+      section { padding: 1.4rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <p class="title-line">Currículum Vitae</p>
+    <h1 class="name">Gerald<br>Paladino</h1>
+    <div class="contact-grid">
+      <span><span class="dot"></span>Guanacaste, Liberia – Costa Rica</span>
+      <a href="mailto:geraldpaladino.dev@gmail.com">geraldpaladino.dev@gmail.com</a>
+      <a href="https://www.linkedin.com/in/gerald-paladino" target="_blank">LinkedIn</a>
+      <a href="https://github.com/GeraldFPA" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <!-- MAIN GRID -->
+  <div class="grid">
+
+    <!-- EDUCATION -->
+    <section>
+      <p class="section-label">Formación Académica</p>
+
+      <div class="edu-item">
+        <p class="edu-degree">Bachillerato en Informática Empresarial</p>
+        <p class="edu-where">Universidad de Costa Rica</p>
+        <span class="edu-period">2022 – 2026 (estimado)</span>
+      </div>
+
+      <hr class="divider">
+
+      <div class="edu-item">
+        <p class="edu-degree">Técnico Medio en Informática Empresarial</p>
+        <p class="edu-where">Colegio Técnico Profesional de Upala</p>
+      </div>
+    </section>
+
+   
+    <section>
+      <p class="section-label">Idiomas</p>
+
+      <div class="lang-item">
+        <span class="lang-name">Español</span>
+        <span class="lang-level">Nativo</span>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Inglés</span>
+        <span class="lang-level">Comunicación básica · Comprensión intermedia</span>
+      </div>
+
+      <p class="section-label" style="margin-top:1.6rem">Habilidades Blandas</p>
+      <div class="tags">
+        <span class="tag soft">Trabajo en equipo</span>
+        <span class="tag soft">Responsable</span>
+        <span class="tag soft">Adaptabilidad</span>
+        <span class="tag soft">Autodidacta</span>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS (full width) -->
+    <section class="col-wide">
+      <p class="section-label">Habilidades Técnicas</p>
+
+      <div class="grid" style="gap:1rem">
+        <div class="skill-group">
+          <p class="skill-group-title">Lenguajes de programación</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">C#</span>
+            <span class="tag">Python</span>
+            <span class="tag">PHP</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-group-title">Frameworks</p>
+          <div class="tags">
+            <span class="tag">Ionic</span>
+            <span class="tag">Laravel</span>
+            <span class="tag">Entity Framework</span>
+            <span class="tag">Vue.js</span>
+            <span class="tag">.NET</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-group-title">Bases de datos</p>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-group-title">Herramientas &amp; Metodologías</p>
+          <div class="tags">
+            <span class="tag tool">Scrum</span>
+            <span class="tag tool">Git / GitHub</span>
+            <span class="tag tool">Gitflow</span>
+            <span class="tag tool">Azure DevOps</span>
+            <span class="tag tool">Clean Code</span>
+            <span class="tag tool">Microsoft Office</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE (full width) -->
+    <section class="col-wide">
+      <p class="section-label">Experiencia Laboral</p>
+
+      <div>
+        <div class="exp-header">
+          <div>
+            <p class="exp-role">Práctica Profesional</p>
+            <p class="exp-company">Banco Central de Costa Rica — Equipo Gaudí (Proyecto Firma Digital)</p>
+          </div>
+          <span class="exp-period">Ago 2025 – Nov 2025</span>
+        </div>
+
+        <ul class="exp-list">
+          <li>Mantenimiento y mejora de proyectos de firma digital en C# (.NET Core 8) y VB (.NET Framework 4.8).</li>
+          <li>Corrección de vulnerabilidades de seguridad detectadas con la herramienta Fortify, aplicando buenas prácticas de desarrollo seguro.</li>
+          <li>Actualización y corrección de obsolescencias de frameworks y librerías en los sistemas del equipo FVA.</li>
+          <li>Colaboración en sprints de mantenimiento bajo metodología ágil Scrum con desarrolladores y analistas.</li>
+          <li>Control de versiones mediante Git bajo la metodología GitFlow para la gestión colaborativa del código fuente.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>Gerald Paladino · geraldpaladino.dev@gmail.com</footer>
+
+</div>
+</body>
+</html>
